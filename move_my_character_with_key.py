@@ -21,6 +21,7 @@ y=TUK_HEIGHT/4
 dir_x=0
 dir_y=0
 frame=0
+face='right'
 hide_cursor()
 
 def handle_events():
@@ -65,16 +66,21 @@ while running:
 
     if dir_x>0:
         character.clip_draw(*act1[frame], x, y)
+        face='right'
 
     elif dir_x<0:
         character.clip_draw(*act0[frame],x,y)
+        face='left'
     elif dir_y>0:
-        character.clip_draw(*act1[frame],x,y)
+         character.clip_draw(*act1[frame],x,y)
     elif dir_y<0:
         character.clip_draw(*act0[frame],x,y)
-
     else:
-        character.clip_draw(*act3[frame],x,y)
+        if face=='right':
+            character.clip_draw(*act3[frame],x,y)
+        else:
+            character.clip_draw(*act2[frame],x,y)
+
 
     update_canvas()
     frame=(frame+1)%8
