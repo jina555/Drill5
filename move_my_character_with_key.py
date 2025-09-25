@@ -83,10 +83,14 @@ while running:
     elif dir_x<0:
         character.clip_draw(*act0[frame],x,y)
         face='left'
-    elif dir_y>0:
-         character.clip_draw(*act1[frame],x,y)
-    elif dir_y<0:
+    elif dir_y>0 and face=='right':
+        character.clip_draw(*act1[frame],x,y)
+    elif dir_y>0 and face=='left':
         character.clip_draw(*act0[frame],x,y)
+    elif dir_y<0 and face=='left':
+        character.clip_draw(*act0[frame],x,y)
+    elif dir_y<0 and face=='right':
+        character.clip_draw(*act1[frame],x,y)
     else:
         if face=='right':
             character.clip_draw(*act3[frame],x,y)
