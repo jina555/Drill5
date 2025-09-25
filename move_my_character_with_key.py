@@ -61,6 +61,18 @@ while running:
     handle_events()
     x += dir_x *10
     y += dir_y *10
+    if x<0:
+        x=0
+    elif x>1280:
+        x=1280
+
+    if y<150:
+        y=150
+    elif y>930:
+        y=930
+
+
+
 
     tuk_ground.draw(TUK_WIDTH//2,TUK_HEIGHT//2)
 
