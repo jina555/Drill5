@@ -61,15 +61,15 @@ while running:
     handle_events()
     x += dir_x *10
     y += dir_y *10
-    if x<0:
-        x=0
-    elif x>1280:
-        x=1280
+    if x<15:
+        x=15
+    elif x>1260:
+        x=1260
 
-    if y<150:
-        y=150
-    elif y>930:
-        y=930
+    if y<160:
+        y=160
+    elif y>900:
+        y=900
 
 
 
@@ -100,6 +100,16 @@ while running:
 
     update_canvas()
     frame=(frame+1)%8
-    delay(0.05)
+    delay(0.1)
 
 close_canvas()
+
+
+
+
+
+
+
+
+
+
